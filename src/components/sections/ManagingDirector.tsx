@@ -14,10 +14,10 @@ export default function ManagingDirector() {
               className="absolute -top-3 -left-3 w-20 h-20 rounded-tl-2xl pointer-events-none hidden sm:block"
               style={{ borderTop: '3px solid #F5A623', borderLeft: '3px solid #F5A623' }}
             />
-            <div className="relative rounded-2xl overflow-hidden aspect-square shadow-[0_18px_50px_rgba(13,27,75,0.15)]">
+            <div className="relative rounded-2xl overflow-hidden aspect-[978/1280] shadow-[0_18px_50px_rgba(13,27,75,0.15)]">
               <Image
-                src="/team/clinton-intro.jpg"
-                alt="Clinton Ochieng, Managing Director of Clin Corp Limited"
+                src="/team/clinton-hempel.jpg"
+                alt="Clinton Ochieng, Managing Director of Clin Corp Limited, beside a Hempel paint pail"
                 fill
                 sizes="(min-width: 1024px) 384px, (min-width: 640px) 384px, 100vw"
                 className="object-cover"
