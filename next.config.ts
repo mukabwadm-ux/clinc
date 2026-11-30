@@ -6,13 +6,13 @@ const csp = [
   "default-src 'self'",
   // www.google.com + www.gstatic.com: reCAPTCHA v3 on the contact and quote forms.
   isDev
-    ? "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://www.google.com https://www.gstatic.com"
-    : "script-src 'self' 'unsafe-inline' https://www.google.com https://www.gstatic.com",
+    ? "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://www.google.com https://www.gstatic.com https://www.googletagmanager.com"
+    : "script-src 'self' 'unsafe-inline' https://www.google.com https://www.gstatic.com https://www.googletagmanager.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
   "img-src 'self' data: blob: https:",
-  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://www.google.com",
-  "frame-src https://www.google.com",
+  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://www.google.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com",
+  "frame-src https://www.google.com https://www.googletagmanager.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
