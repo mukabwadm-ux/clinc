@@ -1,5 +1,6 @@
 ﻿import type { Metadata } from 'next'
 import { Poppins } from 'next/font/google'
+import { GoogleTagManager } from '@next/third-parties/google'
 import './globals.css'
 import JsonLd from '@/components/JsonLd'
 import { SITE_URL, SITE_NAME } from '@/lib/site'
@@ -83,7 +84,16 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={poppins.variable}>
+      <GoogleTagManager gtmId="GTM-K75QTRD8" />
       <body className="font-sans antialiased bg-dark text-white">
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-K75QTRD8"
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}
+          />
+        </noscript>
         <JsonLd />
         {children}
       </body>
