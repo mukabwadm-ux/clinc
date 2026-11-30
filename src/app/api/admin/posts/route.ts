@@ -1,7 +1,8 @@
-import { NextResponse } from 'next/server'
+import { NextResponse, after } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabaseAdmin'
 import { postSchema } from '@/lib/adminValidation'
 import { toPostRow, revalidatePost } from './shared'
+import { sendPostToSeoDesk } from '@/lib/seoDesk'
 
 export async function GET() {
   const { data, error } = await supabaseAdmin
@@ -43,5 +44,7 @@ export async function POST(req: Request) {
   }
 
   revalidatePost(data.slug)
+  // Published posts go to SEO Desk for metadata, after the response is sent.
+  if (data.status === 'published') after(() => sendPostToSeoDesk(data))
   return NextResponse.json(data, { status: 201 })
 }
