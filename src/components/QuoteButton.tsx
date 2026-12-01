@@ -2,6 +2,8 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { X, ArrowRight, CheckCircle, AlertCircle } from 'lucide-react'
+import { useLocale } from '@/lib/i18n/LocaleProvider'
+import { productsPage } from '@/lib/i18n/dictionaries/products'
 
 interface Props {
   productName: string
@@ -12,6 +14,7 @@ interface Props {
 
 export default function QuoteButton({ productName, variant = 'ghost', fullWidth = false, label }: Props) {
   const [open, setOpen] = useState(false)
+  const t = productsPage[useLocale()].quote
 
   // Prevent body scroll when modal is open
   useEffect(() => {
@@ -20,7 +23,7 @@ export default function QuoteButton({ productName, variant = 'ghost', fullWidth 
     return () => { document.body.style.overflow = '' }
   }, [open])
 
-  const btnLabel = label ?? (variant === 'gold' ? 'GET A QUOTE' : 'Get a Quote')
+  const btnLabel = label ?? (variant === 'gold' ? t.buttonGold : t.button)
 
   const btnClass = variant === 'gold'
     ? `inline-flex items-center justify-center gap-2 rounded-xl py-4 text-sm font-black tracking-widest uppercase cursor-pointer transition-all duration-200 hover:brightness-110 ${fullWidth ? 'w-full' : 'px-8'}`
@@ -48,6 +51,7 @@ export default function QuoteButton({ productName, variant = 'ghost', fullWidth 
 // ── Modal ─────────────────────────────────────────────────────────────────────
 
 function QuoteModal({ productName, onClose }: { productName: string; onClose: () => void }) {
+  const t = productsPage[useLocale()].quote
   const [form, setForm] = useState({ fullName: '', email: '', phone: '', company: '', message: '' })
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
@@ -64,10 +68,10 @@ function QuoteModal({ productName, onClose }: { productName: string; onClose: ()
 
   function validate() {
     const e: Record<string, string> = {}
-    if (!form.fullName.trim() || form.fullName.trim().length < 2) e.fullName = 'Full name is required'
-    if (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = 'Valid email is required'
-    if (!form.company.trim()) e.company = 'Company name is required'
-    if (!form.message.trim() || form.message.trim().length < 10) e.message = 'Please describe your requirements (min 10 chars)'
+    if (!form.fullName.trim() || form.fullName.trim().length < 2) e.fullName = t.errors.fullName
+    if (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = t.errors.email
+    if (!form.company.trim()) e.company = t.errors.company
+    if (!form.message.trim() || form.message.trim().length < 10) e.message = t.errors.message
     return e
   }
 
@@ -107,7 +111,7 @@ function QuoteModal({ productName, onClose }: { productName: string; onClose: ()
           style={{ background: 'rgba(255,255,255,0.07)', color: 'rgba(255,255,255,0.5)' }}
           onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.12)'; (e.currentTarget as HTMLElement).style.color = '#fff' }}
           onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.07)'; (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.5)' }}
-          aria-label="Close"
+          aria-label={t.close}
         >
           <X size={15} />
         </button>
@@ -116,9 +120,9 @@ function QuoteModal({ productName, onClose }: { productName: string; onClose: ()
           {status === 'success' ? (
             <div className="text-center py-8">
               <CheckCircle size={48} className="mx-auto mb-4" style={{ color: '#10B981' }} />
-              <h2 className="font-black text-xl text-white mb-2">Quote Request Sent!</h2>
+              <h2 className="font-black text-xl text-white mb-2">{t.successTitle}</h2>
               <p className="text-sm" style={{ color: '#6B7A99' }}>
-                We&apos;ll get back to you shortly with pricing for <span style={{ color: '#F5A623' }}>{productName}</span>.
+                {t.successPre}<span style={{ color: '#F5A623' }}>{productName}</span>{t.successPost}
               </p>
               <button
                 type="button"
@@ -126,14 +130,14 @@ function QuoteModal({ productName, onClose }: { productName: string; onClose: ()
                 className="mt-6 px-6 py-2.5 rounded-xl text-sm font-semibold cursor-pointer transition-all"
                 style={{ background: 'rgba(255,255,255,0.07)', color: '#fff' }}
               >
-                Close
+                {t.close}
               </button>
             </div>
           ) : (
             <>
               {/* Header */}
               <div className="mb-6">
-                <p className="font-mono text-[10px] uppercase tracking-[3px] mb-2" style={{ color: '#F5A623' }}>Request a Quote</p>
+                <p className="font-mono text-[10px] uppercase tracking-[3px] mb-2" style={{ color: '#F5A623' }}>{t.eyebrow}</p>
                 <h2 className="font-black text-xl text-white leading-tight">{productName}</h2>
                 <div className="w-10 h-0.5 mt-3 rounded-full" style={{ background: 'linear-gradient(90deg, #F5A623, #0070C0)' }} />
               </div>
@@ -141,7 +145,7 @@ function QuoteModal({ productName, onClose }: { productName: string; onClose: ()
               <form onSubmit={handleSubmit} noValidate className="space-y-4">
                 {/* Name */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <Field label="Full Name *" error={errors.fullName}>
+                  <Field label={t.fullName} error={errors.fullName}>
                     <input
                       ref={firstInputRef}
                       type="text"
@@ -151,7 +155,7 @@ function QuoteModal({ productName, onClose }: { productName: string; onClose: ()
                       className={inp(!!errors.fullName)}
                     />
                   </Field>
-                  <Field label="Email *" error={errors.email}>
+                  <Field label={t.email} error={errors.email}>
                     <input
                       type="email"
                       value={form.email}
@@ -163,16 +167,16 @@ function QuoteModal({ productName, onClose }: { productName: string; onClose: ()
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <Field label="Company *" error={errors.company}>
+                  <Field label={t.company} error={errors.company}>
                     <input
                       type="text"
                       value={form.company}
                       onChange={e => { setForm(f => ({ ...f, company: e.target.value })); setErrors(v => ({ ...v, company: '' })) }}
-                      placeholder="Your company"
+                      placeholder={t.companyPlaceholder}
                       className={inp(!!errors.company)}
                     />
                   </Field>
-                  <Field label="Phone" error={undefined}>
+                  <Field label={t.phone} error={undefined}>
                     <input
                       type="tel"
                       value={form.phone}
@@ -187,15 +191,15 @@ function QuoteModal({ productName, onClose }: { productName: string; onClose: ()
                 <div className="flex items-center gap-2 px-3 py-2 rounded-lg" style={{ background: 'rgba(245,166,35,0.07)', border: '1px solid rgba(245,166,35,0.15)' }}>
                   <div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: '#F5A623' }} />
                   <p className="text-xs font-semibold" style={{ color: 'rgba(255,255,255,0.6)' }}>
-                    Product: <span style={{ color: '#F5A623' }}>{productName}</span>
+                    {t.product} <span style={{ color: '#F5A623' }}>{productName}</span>
                   </p>
                 </div>
 
-                <Field label="Requirements *" error={errors.message}>
+                <Field label={t.requirements} error={errors.message}>
                   <textarea
                     value={form.message}
                     onChange={e => { setForm(f => ({ ...f, message: e.target.value })); setErrors(v => ({ ...v, message: '' })) }}
-                    placeholder="Describe your application, quantity needed, surface area, or any specific requirements…"
+                    placeholder={t.requirementsPlaceholder}
                     rows={4}
                     className={inp(!!errors.message) + ' resize-none'}
                   />
@@ -203,7 +207,7 @@ function QuoteModal({ productName, onClose }: { productName: string; onClose: ()
 
                 {status === 'error' && (
                   <div className="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm" style={{ background: 'rgba(239,68,68,0.08)', color: '#FCA5A5', border: '1px solid rgba(239,68,68,0.2)' }}>
-                    <AlertCircle size={14} /> Something went wrong — please try again.
+                    <AlertCircle size={14} /> {t.errorGeneric}
                   </div>
                 )}
 
@@ -214,8 +218,8 @@ function QuoteModal({ productName, onClose }: { productName: string; onClose: ()
                   style={{ background: '#F5A623', color: '#0D1B4B', boxShadow: '0 0 20px rgba(245,166,35,0.25)' }}
                 >
                   {status === 'loading'
-                    ? <><span className="w-4 h-4 rounded-full border-2 border-current border-t-transparent animate-spin" /> Sending…</>
-                    : <>Send Quote Request <ArrowRight size={15} /></>
+                    ? <><span className="w-4 h-4 rounded-full border-2 border-current border-t-transparent animate-spin" /> {t.sending}</>
+                    : <>{t.submit} <ArrowRight size={15} /></>
                   }
                 </button>
               </form>

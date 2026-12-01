@@ -4,8 +4,12 @@ import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { ChevronDown, ShieldCheck } from 'lucide-react'
 import HeroCarousel from '@/components/HeroCarousel'
+import { useLocale, useLocalePath } from '@/lib/i18n/LocaleProvider'
+import { home } from '@/lib/i18n/dictionaries/home'
 
 export default function Hero() {
+  const t = home[useLocale()].hero
+  const lp = useLocalePath()
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
@@ -71,7 +75,7 @@ export default function Hero() {
             }}
           >
             <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: '#F5A623' }} />
-            Authorized Hempel Distributor · East Africa
+            {t.eyebrow}
           </div>
 
           {/* Headline */}
@@ -95,8 +99,8 @@ export default function Hero() {
             className={`text-sm sm:text-base lg:text-lg mt-5 sm:mt-7 font-sans leading-relaxed max-w-xl transition-all duration-700 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
             style={{ transitionDelay: '0.55s', color: '#8899AE' }}
           >
-            Kenya&apos;s leading distributor of Hempel Industrial &amp; Marine Coatings.
-            Protecting infrastructure, vessels, and assets across East Africa since 2024.
+            {t.subtextLine1}{' '}
+            {t.subtextLine2}
           </p>
 
           {/* CTA buttons */}
@@ -105,18 +109,18 @@ export default function Hero() {
             style={{ transitionDelay: '0.7s' }}
           >
             <a
-              href="/products"
+              href={lp('/products')}
               className="inline-flex items-center justify-center rounded-lg px-7 sm:px-9 py-3.5 sm:py-4 text-xs sm:text-sm font-black tracking-widest uppercase transition-all duration-200 cursor-pointer"
               style={{ background: '#F5A623', color: '#0D1B4B', boxShadow: '0 0 28px rgba(245,166,35,0.30)' }}
             >
-              OUR PRODUCTS
+              {t.ourProducts}
             </a>
             <a
-              href="/contact"
+              href={lp('/contact')}
               className="inline-flex items-center justify-center rounded-lg px-7 sm:px-9 py-3.5 sm:py-4 text-xs sm:text-sm font-bold tracking-widest uppercase transition-all duration-200 cursor-pointer backdrop-blur-sm"
               style={{ border: '1px solid rgba(255,255,255,0.25)', color: 'white', background: 'rgba(255,255,255,0.05)' }}
             >
-              GET A QUOTE
+              {t.getQuote}
             </a>
           </div>
 
@@ -127,19 +131,19 @@ export default function Hero() {
           >
             <div className="text-center">
               <span className="font-sans font-black block" style={{ fontSize: 'clamp(18px, 2.5vw, 24px)', color: '#F5A623' }}>37%</span>
-              <span className="font-sans text-[9px] sm:text-[10px] uppercase tracking-widest" style={{ color: '#6B7A99' }}>Market Share</span>
+              <span className="font-sans text-[9px] sm:text-[10px] uppercase tracking-widest" style={{ color: '#6B7A99' }}>{t.marketShare}</span>
             </div>
             <div className="w-px h-8 hidden sm:block" style={{ background: 'rgba(255,255,255,0.10)' }} />
             <div className="text-center">
               <span className="font-sans font-black block" style={{ fontSize: 'clamp(18px, 2.5vw, 24px)', color: '#0070C0' }}>16+</span>
-              <span className="font-sans text-[9px] sm:text-[10px] uppercase tracking-widest" style={{ color: '#6B7A99' }}>Projects Done</span>
+              <span className="font-sans text-[9px] sm:text-[10px] uppercase tracking-widest" style={{ color: '#6B7A99' }}>{t.projectsDone}</span>
             </div>
             <div className="w-px h-8 hidden sm:block" style={{ background: 'rgba(255,255,255,0.10)' }} />
             <div className="flex items-center gap-2.5">
               <ShieldCheck size={18} style={{ color: '#00D4B4' }} className="shrink-0" />
               <div>
-                <span className="font-sans font-bold text-white text-sm block leading-tight">Official</span>
-                <span className="font-sans text-[9px] sm:text-[10px] uppercase tracking-widest" style={{ color: '#6B7A99' }}>Hempel Partner</span>
+                <span className="font-sans font-bold text-white text-sm block leading-tight">{t.official}</span>
+                <span className="font-sans text-[9px] sm:text-[10px] uppercase tracking-widest" style={{ color: '#6B7A99' }}>{t.hempelPartner}</span>
               </div>
             </div>
           </div>
@@ -151,7 +155,7 @@ export default function Hero() {
           >
             <Image
               src="/hero/hempel-partner-badge.png"
-              alt="Hempel — Authorised Distributor, trusted since 1915"
+              alt={t.badgeAlt}
               width={748}
               height={738}
               className="w-[150px] sm:w-[170px] h-auto block rounded-[20px]"
@@ -168,7 +172,7 @@ export default function Hero() {
         >
           <Image
             src="/hero/hempel-partner-badge.png"
-            alt="Hempel — Authorised Distributor, trusted since 1915"
+            alt={t.badgeAlt}
             width={748}
             height={738}
             className="w-[268px] xl:w-[324px] h-auto block rounded-[20px]"
@@ -180,7 +184,7 @@ export default function Hero() {
 
       {/* Scroll indicator */}
       <div className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 z-10">
-        <span className="font-sans text-[10px] uppercase tracking-widest" style={{ color: 'rgba(255,255,255,0.35)' }}>Scroll</span>
+        <span className="font-sans text-[10px] uppercase tracking-widest" style={{ color: 'rgba(255,255,255,0.35)' }}>{t.scroll}</span>
         <ChevronDown size={16} style={{ color: 'rgba(255,255,255,0.35)' }} />
       </div>
     </section>

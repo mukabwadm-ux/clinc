@@ -121,6 +121,12 @@ export function formatDate(iso: string | null): string {
   return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
 }
 
+/** Locale-aware variant of formatDate for the public site ('en' | 'sw'). */
+export function formatPostDate(iso: string | null, lang: 'en' | 'sw'): string {
+  if (!iso) return ''
+  return new Date(iso).toLocaleDateString(lang === 'sw' ? 'sw-KE' : 'en-KE', { day: 'numeric', month: 'long', year: 'numeric' })
+}
+
 // ── Headings / table of contents ─────────────────────────────────────────────
 
 export interface TocItem {

@@ -3,6 +3,8 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import { ArrowRight, ChevronLeft, ChevronRight, Download, FileText, ShieldCheck, ClipboardList } from 'lucide-react'
+import { useLocale, useLocalePath } from '@/lib/i18n/LocaleProvider'
+import { productsPage } from '@/lib/i18n/dictionaries/products'
 
 interface FeaturedProps {
   name: string
@@ -25,6 +27,9 @@ function stripHtml(html: string) {
 }
 
 export default function FeaturedProduct(p: FeaturedProps) {
+  const lang = useLocale()
+  const lp = useLocalePath()
+  const t = productsPage[lang]
   const allImages: Array<{ url: string; alt: string }> = []
 
   // featured_image_url is always first (the dedicated hero image)
@@ -45,9 +50,9 @@ export default function FeaturedProduct(p: FeaturedProps) {
   const isMarine = p.category === 'marine'
 
   const docs = [
-    { url: p.product_data_sheet_url, label: 'Product Data Sheet', icon: <FileText size={13} /> },
-    { url: p.safety_data_sheet_url, label: 'Safety Data Sheet', icon: <ShieldCheck size={13} /> },
-    { url: p.application_instruction_url, label: 'Application Instructions', icon: <ClipboardList size={13} /> },
+    { url: p.product_data_sheet_url, label: t.downloads.pds, icon: <FileText size={13} /> },
+    { url: p.safety_data_sheet_url, label: t.downloads.sds, icon: <ShieldCheck size={13} /> },
+    { url: p.application_instruction_url, label: t.downloads.ai, icon: <ClipboardList size={13} /> },
   ].filter(d => d.url)
 
   return (
@@ -61,7 +66,7 @@ export default function FeaturedProduct(p: FeaturedProps) {
         {/* Section label */}
         <div className="flex items-center gap-3 mb-8 sm:mb-10">
           <div className="h-px w-8 rounded-full" style={{ background: '#F5A623' }} />
-          <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[3px]" style={{ color: '#F5A623' }}>Featured Product</p>
+          <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[3px]" style={{ color: '#F5A623' }}>{t.featured.eyebrow}</p>
           <div className="h-px w-8 rounded-full" style={{ background: '#F5A623' }} />
         </div>
 
@@ -98,13 +103,13 @@ export default function FeaturedProduct(p: FeaturedProps) {
             {/* CTAs */}
             <div className="flex items-center gap-4 mb-7 flex-wrap">
               {p.slug ? (
-                <a href={`/products/${p.slug}`}
+                <a href={lp(`/products/${p.slug}`)}
                   className="inline-flex items-center gap-2 px-7 py-3 rounded-xl text-sm font-black tracking-widest uppercase cursor-pointer transition-all hover:brightness-110"
                   style={{ background: '#F5A623', color: '#0D1B4B', boxShadow: '0 0 24px rgba(245,166,35,0.25)' }}>
-                  View Product <ArrowRight size={15} />
+                  {t.featured.viewProduct} <ArrowRight size={15} />
                 </a>
               ) : null}
-              <a href="/contact"
+              <a href={lp('/contact')}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold cursor-pointer transition-all"
                 style={{
                   background: 'transparent',
@@ -113,7 +118,7 @@ export default function FeaturedProduct(p: FeaturedProps) {
                 }}
                 onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = '#F5A623'; (e.currentTarget as HTMLElement).style.color = '#F5A623' }}
                 onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = isMarine ? 'rgba(255,255,255,0.15)' : 'rgba(26,43,94,0.15)'; (e.currentTarget as HTMLElement).style.color = isMarine ? 'rgba(255,255,255,0.65)' : '#475569' }}>
-                Get a Quote <ArrowRight size={14} />
+                {t.featured.getQuote} <ArrowRight size={14} />
               </a>
             </div>
 
@@ -126,7 +131,7 @@ export default function FeaturedProduct(p: FeaturedProps) {
                 <div className="flex items-center gap-1.5 mb-3">
                   <Download size={10} style={{ color: isMarine ? 'rgba(245,166,35,0.7)' : '#9CAABB' }} />
                   <p className="font-mono text-[9px] uppercase tracking-[2.5px]" style={{ color: isMarine ? 'rgba(245,166,35,0.7)' : '#9CAABB' }}>
-                    Product Downloads
+                    {t.downloads.title}
                   </p>
                 </div>
                 <div className="flex flex-col gap-2">
@@ -214,7 +219,7 @@ export default function FeaturedProduct(p: FeaturedProps) {
               </div>
             ) : (
               <div className="rounded-2xl flex items-center justify-center" style={{ aspectRatio: '4/3', background: 'rgba(255,255,255,0.04)', border: '1px dashed rgba(255,255,255,0.1)' }}>
-                <p className="text-sm" style={{ color: 'rgba(255,255,255,0.25)' }}>No image</p>
+                <p className="text-sm" style={{ color: 'rgba(255,255,255,0.25)' }}>{t.featured.noImage}</p>
               </div>
             )}
           </div>

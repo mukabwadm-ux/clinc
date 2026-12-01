@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { SITE_URL } from '@/lib/site'
 import { listAllLivePosts } from '@/lib/blog/queries'
+import { localePath, localeTags, locales, type Locale } from '@/lib/i18n/config'
 
 // Regenerated when posts are saved (see revalidatePost) and at least hourly.
 export const revalidate = 3600
@@ -22,13 +23,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date()
   const posts = await listAllLivePosts()
 
+  // Every static page exists in each language; list each version with
+  // hreflang alternates. Blog posts are written in English only.
+  const url = (locale: Locale, path: string) => `${SITE_URL}${path ? localePath(locale, path) : locale === 'en' ? '' : `/${locale}`}`
+  const languages = (path: string) =>
+    Object.fromEntries(locales.map((l) => [localeTags[l], url(l, path)]))
+
   return [
-    ...routes.map(({ path, priority }) => ({
-      url: `${SITE_URL}${path}`,
-      lastModified: path === '/blog' && posts[0] ? new Date(posts[0].updated_at) : lastModified,
-      changeFrequency: path === '/blog' ? ('weekly' as const) : ('monthly' as const),
-      priority,
-    })),
+    ...routes.flatMap(({ path, priority }) =>
+      locales.map((locale) => ({
+        url: url(locale, path),
+        lastModified: path === '/blog' && posts[0] ? new Date(posts[0].updated_at) : lastModified,
+        changeFrequency: path === '/blog' ? ('weekly' as const) : ('monthly' as const),
+        priority,
+        alternates: { languages: languages(path) },
+      }))
+    ),
     ...posts.map((p) => ({
       url: `${SITE_URL}/blog/${p.slug}`,
       lastModified: new Date(p.updated_at),

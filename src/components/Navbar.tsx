@@ -4,41 +4,49 @@ import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import { ChevronDown, Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { useLocale, useLocalePath } from '@/lib/i18n/LocaleProvider'
+import { common } from '@/lib/i18n/dictionaries/common'
+import LanguageSwitcher from '@/components/LanguageSwitcher'
 
 type NavLink = { label: string; href: string; children?: { label: string; href: string }[] }
 
-const navLinks: NavLink[] = [
-  {
-    label: 'Products',
-    href: '/products',
-    children: [
-      { label: 'All Products', href: '/products' },
-      { label: 'Paint Calculator', href: '/paint-calculator' },
-    ],
-  },
-  {
-    label: 'About',
-    href: '/about',
-    children: [
-      { label: 'About Us', href: '/about' },
-      { label: 'Leadership', href: '/leadership' },
-    ],
-  },
-  { label: 'Case Stories', href: '/case-stories' },
-  {
-    label: 'Guides',
-    href: '/guides',
-    children: [
-      { label: 'All Guides', href: '/guides' },
-      { label: 'Blogs & Articles', href: '/blog' },
-    ],
-  },
-  { label: 'Contact', href: '/contact' },
-]
+function buildNavLinks(t: (typeof common)['en']['nav']): NavLink[] {
+  return [
+    {
+      label: t.products,
+      href: '/products',
+      children: [
+        { label: t.allProducts, href: '/products' },
+        { label: t.paintCalculator, href: '/paint-calculator' },
+      ],
+    },
+    {
+      label: t.about,
+      href: '/about',
+      children: [
+        { label: t.aboutUs, href: '/about' },
+        { label: t.leadership, href: '/leadership' },
+      ],
+    },
+    { label: t.caseStories, href: '/case-stories' },
+    {
+      label: t.guides,
+      href: '/guides',
+      children: [
+        { label: t.allGuides, href: '/guides' },
+        { label: t.blog, href: '/blog' },
+      ],
+    },
+    { label: t.contact, href: '/contact' },
+  ]
+}
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const t = common[useLocale()].nav
+  const lp = useLocalePath()
+  const navLinks = buildNavLinks(t)
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 60)
@@ -57,7 +65,7 @@ export default function Navbar() {
         )}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          <a href="/" className="shrink-0">
+          <a href={lp('/')} className="shrink-0">
             <Image
               src="/clincorp_logo.png"
               alt="Clin Corp"
@@ -68,13 +76,13 @@ export default function Navbar() {
           </a>
 
           {/* Desktop nav */}
-          <div className="hidden lg:flex items-center gap-7 xl:gap-8">
+          <div className="hidden lg:flex items-center gap-6 xl:gap-8">
             {navLinks.map((link) =>
               link.children ? (
                 // Opens on hover and on keyboard focus, so it is reachable by tab.
                 <div key={link.href} className="relative group">
                   <a
-                    href={link.href}
+                    href={lp(link.href)}
                     className="inline-flex items-center gap-1 font-sans text-sm font-medium text-white/75 hover:text-white transition-colors duration-200 cursor-pointer"
                   >
                     {link.label}
@@ -99,7 +107,7 @@ export default function Navbar() {
                     {link.children.map((child) => (
                       <a
                         key={child.href}
-                        href={child.href}
+                        href={lp(child.href)}
                         className="block px-4 py-2.5 font-sans text-sm font-medium text-white/70 hover:text-white hover:bg-white/[0.06] transition-colors duration-150 cursor-pointer"
                       >
                         {child.label}
@@ -110,29 +118,33 @@ export default function Navbar() {
               ) : (
                 <a
                   key={link.href}
-                  href={link.href}
+                  href={lp(link.href)}
                   className="font-sans text-sm font-medium text-white/75 hover:text-white transition-colors duration-200 cursor-pointer"
                 >
                   {link.label}
                 </a>
               )
             )}
+            <LanguageSwitcher />
             <a
-              href="/contact"
+              href={lp('/contact')}
               className="inline-flex items-center font-sans bg-gold text-navy rounded-lg px-5 py-2.5 text-xs font-black tracking-widest uppercase hover:brightness-110 transition-all duration-200 cursor-pointer shadow-[0_0_20px_rgba(245,166,35,0.25)]"
             >
-              GET A QUOTE
+              {t.getQuote}
             </a>
           </div>
 
-          {/* Mobile menu toggle */}
-          <button
-            className="lg:hidden text-white/90 p-1.5 cursor-pointer"
-            onClick={() => setMenuOpen(true)}
-            aria-label="Open menu"
-          >
-            <Menu size={24} />
-          </button>
+          {/* Mobile: language toggle stays visible next to the menu button */}
+          <div className="lg:hidden flex items-center gap-3">
+            <LanguageSwitcher />
+            <button
+              className="text-white/90 p-1.5 cursor-pointer"
+              onClick={() => setMenuOpen(true)}
+              aria-label={t.openMenu}
+            >
+              <Menu size={24} />
+            </button>
+          </div>
         </div>
       </nav>
 
@@ -144,7 +156,7 @@ export default function Navbar() {
             <button
               className="text-white/80 p-1.5 cursor-pointer hover:text-white transition-colors"
               onClick={() => setMenuOpen(false)}
-              aria-label="Close menu"
+              aria-label={t.closeMenu}
             >
               <X size={26} />
             </button>
@@ -153,7 +165,7 @@ export default function Navbar() {
             {navLinks.map((link) => (
               <div key={link.href} className="w-full">
                 <a
-                  href={link.href}
+                  href={lp(link.href)}
                   onClick={() => setMenuOpen(false)}
                   className="block font-sans font-black text-white/80 hover:text-gold transition-colors duration-200 py-3 cursor-pointer w-full"
                   style={{ fontSize: 'clamp(26px, 7vw, 38px)' }}
@@ -167,7 +179,7 @@ export default function Navbar() {
                       .map((child) => (
                         <a
                           key={child.href}
-                          href={child.href}
+                          href={lp(child.href)}
                           onClick={() => setMenuOpen(false)}
                           className="font-sans font-semibold text-white/55 hover:text-gold transition-colors duration-200 py-2 cursor-pointer"
                           style={{ fontSize: 'clamp(16px, 4.2vw, 21px)' }}
@@ -180,11 +192,11 @@ export default function Navbar() {
               </div>
             ))}
             <a
-              href="/contact"
+              href={lp('/contact')}
               onClick={() => setMenuOpen(false)}
               className="mt-6 inline-flex items-center font-sans bg-gold text-navy rounded-lg px-8 py-3.5 text-sm font-black tracking-widest uppercase cursor-pointer"
             >
-              GET A QUOTE
+              {t.getQuote}
             </a>
           </div>
         </div>

@@ -29,6 +29,11 @@ const securityHeaders = [
 ]
 
 const nextConfig: NextConfig = {
+  experimental: {
+    // The public root layout lives in app/[lang], so unmatched URLs need
+    // app/global-not-found.tsx to render a styled, translated 404.
+    globalNotFound: true,
+  },
   images: {
     remotePatterns: [
       {

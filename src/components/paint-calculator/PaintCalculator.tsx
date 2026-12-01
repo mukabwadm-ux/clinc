@@ -16,6 +16,9 @@ import {
   containerBreakdown,
   PACK_SIZES_BY_PRODUCT_CODE,
 } from '@/lib/paint-calculator/calculations'
+import { APPLICATIONS_SW } from '@/lib/paint-calculator/applicationsSw'
+import { useLocale } from '@/lib/i18n/LocaleProvider'
+import { paintCalculator } from '@/lib/i18n/dictionaries/paintCalculator'
 
 // ── Types ──
 
@@ -155,10 +158,13 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 // ── Main component ──
 
 export default function PaintCalculator() {
+  const lang = useLocale()
+  const t = paintCalculator[lang].calc
+  const typeLabels = paintCalculator[lang].productTypes
   const counter = useRef(1)
   const nextId = (prefix: string) => `${prefix}-${counter.current++}`
 
-  const [sections, setSections] = useState<Section[]>(() => [newSection('section-0', 'coat-0', 'Job Section 1')])
+  const [sections, setSections] = useState<Section[]>(() => [newSection('section-0', 'coat-0', t.sectionName(1))])
   const [extras, setExtras] = useState<ExtraItem[]>([])
 
   const updateSection = (id: string, patch: Partial<Section>) =>
@@ -174,7 +180,7 @@ export default function PaintCalculator() {
       )
     )
 
-  const addSection = () => setSections((prev) => [...prev, newSection(nextId('section'), nextId('coat'), `Job Section ${prev.length + 1}`)])
+  const addSection = () => setSections((prev) => [...prev, newSection(nextId('section'), nextId('coat'), t.sectionName(prev.length + 1))])
   const removeSection = (id: string) => setSections((prev) => prev.filter((s) => s.id !== id))
 
   const addCoat = (sectionId: string) =>
@@ -215,7 +221,7 @@ export default function PaintCalculator() {
             <input
               value={section.name}
               onChange={(e) => updateSection(section.id, { name: e.target.value })}
-              placeholder="e.g. Flat Bottom Hull Painting"
+              placeholder={t.sectionNamePlaceholder}
               className="font-sans font-black text-lg bg-transparent outline-none border-b border-transparent focus:border-[#0070C0] transition-colors flex-1 min-w-[220px]"
               style={{ color: '#1A2B5E' }}
             />
@@ -225,7 +231,7 @@ export default function PaintCalculator() {
                 className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide cursor-pointer transition-colors hover:text-red-600"
                 style={{ color: '#8899AE' }}
               >
-                <Trash2 size={14} /> Remove Section
+                <Trash2 size={14} /> {t.removeSection}
               </button>
             )}
           </div>
@@ -235,7 +241,7 @@ export default function PaintCalculator() {
             <div>
               <div className="flex items-center gap-2 mb-3">
                 <p className="font-mono text-[10px] uppercase tracking-[2px]" style={{ color: '#F5A623' }}>
-                  Surface Area
+                  {t.surfaceArea}
                 </p>
                 <div className="flex gap-1 ml-2">
                   {(['direct', 'shape'] as const).map((mode) => (
@@ -252,7 +258,7 @@ export default function PaintCalculator() {
                           : { background: 'rgba(26,43,94,0.06)', color: '#6B7A99' }
                       }
                     >
-                      {mode === 'direct' ? 'Enter m² directly' : 'Calculate from shape'}
+                      {mode === 'direct' ? t.modeDirect : t.modeShape}
                     </button>
                   ))}
                 </div>
@@ -260,7 +266,7 @@ export default function PaintCalculator() {
 
               {section.areaMode === 'direct' ? (
                 <div className="max-w-xs">
-                  <Field label="Area (m²)">
+                  <Field label={t.areaLabel}>
                     <input
                       type="number"
                       min={0}
@@ -277,9 +283,9 @@ export default function PaintCalculator() {
                   <div className="flex gap-2">
                     {(
                       [
-                        { kind: 'rectangle' as const, label: 'Wall / Deck' },
-                        { kind: 'cylinder' as const, label: 'Pipe (curved surface)' },
-                        { kind: 'tank' as const, label: 'Cylindrical Tank' },
+                        { kind: 'rectangle' as const, label: t.shapeRectangle },
+                        { kind: 'cylinder' as const, label: t.shapeCylinder },
+                        { kind: 'tank' as const, label: t.shapeTank },
                       ]
                     ).map((opt) => (
                       <button
@@ -299,10 +305,10 @@ export default function PaintCalculator() {
 
                   {section.shape.kind === 'rectangle' && (
                     <div className="grid grid-cols-2 gap-4 max-w-md">
-                      <Field label="Width (m)">
+                      <Field label={t.width}>
                         <input type="number" min={0} value={section.shape.widthM} onChange={(e) => updateShape(section.id, { widthM: e.target.value === '' ? '' : Number(e.target.value) })} className={inputCls} style={inputStyle} />
                       </Field>
-                      <Field label="Height (m)">
+                      <Field label={t.height}>
                         <input type="number" min={0} value={section.shape.heightM} onChange={(e) => updateShape(section.id, { heightM: e.target.value === '' ? '' : Number(e.target.value) })} className={inputCls} style={inputStyle} />
                       </Field>
                     </div>
@@ -310,10 +316,10 @@ export default function PaintCalculator() {
 
                   {section.shape.kind === 'cylinder' && (
                     <div className="grid grid-cols-2 gap-4 max-w-md">
-                      <Field label="Diameter (m)">
+                      <Field label={t.diameter}>
                         <input type="number" min={0} value={section.shape.diameterM} onChange={(e) => updateShape(section.id, { diameterM: e.target.value === '' ? '' : Number(e.target.value) })} className={inputCls} style={inputStyle} />
                       </Field>
-                      <Field label="Length (m)">
+                      <Field label={t.length}>
                         <input type="number" min={0} value={section.shape.lengthM} onChange={(e) => updateShape(section.id, { lengthM: e.target.value === '' ? '' : Number(e.target.value) })} className={inputCls} style={inputStyle} />
                       </Field>
                     </div>
@@ -322,22 +328,22 @@ export default function PaintCalculator() {
                   {section.shape.kind === 'tank' && (
                     <div className="space-y-3 max-w-md">
                       <div className="grid grid-cols-2 gap-4">
-                        <Field label="Diameter (m)">
+                        <Field label={t.diameter}>
                           <input type="number" min={0} value={section.shape.diameterM} onChange={(e) => updateShape(section.id, { diameterM: e.target.value === '' ? '' : Number(e.target.value) })} className={inputCls} style={inputStyle} />
                         </Field>
-                        <Field label="Height (m)">
+                        <Field label={t.height}>
                           <input type="number" min={0} value={section.shape.heightM} onChange={(e) => updateShape(section.id, { heightM: e.target.value === '' ? '' : Number(e.target.value) })} className={inputCls} style={inputStyle} />
                         </Field>
                       </div>
                       <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer" style={{ color: '#6B7A99' }}>
                         <input type="checkbox" checked={section.shape.includeEnds} onChange={(e) => updateShape(section.id, { includeEnds: e.target.checked })} />
-                        Include top &amp; bottom ends
+                        {t.includeEnds}
                       </label>
                     </div>
                   )}
 
                   <p className="text-sm font-bold" style={{ color: '#1A2B5E' }}>
-                    Computed area: <span style={{ color: '#0070C0' }}>{fmtNum(area)} m²</span>
+                    {t.computedArea} <span style={{ color: '#0070C0' }}>{fmtNum(area)} m²</span>
                   </p>
                 </div>
               )}
@@ -346,14 +352,14 @@ export default function PaintCalculator() {
             {/* Coats */}
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[2px] mb-3" style={{ color: '#F5A623' }}>
-                Coats / Products
+                {t.coatsProducts}
               </p>
               <div className="space-y-4">
                 {coatResults.map(({ coat, result }) => (
                   <div key={coat.id} className="rounded-xl p-4" style={{ border: '1px solid rgba(26,43,94,0.10)' }}>
                     <div className="flex flex-wrap gap-4">
                       <div className="flex-1 min-w-[240px]">
-                        <Field label="Product">
+                        <Field label={t.product}>
                           <select
                             value={coat.choice.kind === 'catalog' ? coat.choice.code : '__custom__'}
                             onChange={(e) => {
@@ -372,7 +378,7 @@ export default function PaintCalculator() {
                             style={inputStyle}
                           >
                             {PRODUCT_TYPE_ORDER.map((type) => (
-                              <optgroup key={type} label={type}>
+                              <optgroup key={type} label={typeLabels[type] ?? type}>
                                 {usableProducts
                                   .filter((p) => p.type === type)
                                   .map((p) => (
@@ -382,14 +388,14 @@ export default function PaintCalculator() {
                                   ))}
                               </optgroup>
                             ))}
-                            <optgroup label="Other">
-                              <option value="__custom__">Custom product…</option>
+                            <optgroup label={typeLabels.Other}>
+                              <option value="__custom__">{t.customProduct}</option>
                             </optgroup>
                           </select>
                         </Field>
                         {coat.choice.kind === 'catalog' && result.product?.application && (
                           <p className="text-xs mt-1.5 leading-snug" style={{ color: '#8899AE' }}>
-                            {result.product.application}
+                            {(lang === 'sw' && APPLICATIONS_SW[result.product.code]) || result.product.application}
                           </p>
                         )}
                       </div>
@@ -397,12 +403,12 @@ export default function PaintCalculator() {
                       {coat.choice.kind === 'custom' && (
                         <>
                           <div className="w-full sm:w-48">
-                            <Field label="Product name">
-                              <input value={coat.customName} onChange={(e) => updateCoat(section.id, coat.id, { customName: e.target.value })} className={inputCls} style={inputStyle} placeholder="e.g. Hempel's AntiFouling" />
+                            <Field label={t.productName}>
+                              <input value={coat.customName} onChange={(e) => updateCoat(section.id, coat.id, { customName: e.target.value })} className={inputCls} style={inputStyle} placeholder={t.productNamePlaceholder} />
                             </Field>
                           </div>
                           <div className="w-32">
-                            <Field label="Volume solids %">
+                            <Field label={t.volumeSolids}>
                               <input type="number" min={0} max={100} value={coat.customVolumeSolidsPct} onChange={(e) => updateCoat(section.id, coat.id, { customVolumeSolidsPct: e.target.value === '' ? '' : Number(e.target.value) })} className={inputCls} style={inputStyle} />
                             </Field>
                           </div>
@@ -410,18 +416,18 @@ export default function PaintCalculator() {
                       )}
 
                       <div className="w-32">
-                        <Field label="DFT (Microns)">
+                        <Field label={t.dft}>
                           <input type="number" min={0} value={coat.dftMicrons} onChange={(e) => updateCoat(section.id, coat.id, { dftMicrons: e.target.value === '' ? '' : Number(e.target.value) })} className={inputCls} style={inputStyle} />
                         </Field>
                         {result.outOfRange && result.product && (
                           <p className="flex items-center gap-1 text-[11px] font-semibold mt-1" style={{ color: '#B91C1C' }}>
-                            <AlertTriangle size={11} /> Outside {result.product.minMicrons}–{result.product.maxMicrons}µm range
+                            <AlertTriangle size={11} /> {t.outOfRange(result.product.minMicrons, result.product.maxMicrons)}
                           </p>
                         )}
                       </div>
 
                       <div className="w-36">
-                        <Field label="Price / litre (KES)">
+                        <Field label={t.pricePerLitre}>
                           <input type="number" min={0} value={coat.pricePerLitre} onChange={(e) => updateCoat(section.id, coat.id, { pricePerLitre: e.target.value === '' ? '' : Number(e.target.value) })} className={inputCls} style={inputStyle} placeholder="0.00" />
                         </Field>
                       </div>
@@ -431,7 +437,7 @@ export default function PaintCalculator() {
                           onClick={() => removeCoat(section.id, coat.id)}
                           className="self-end mb-0.5 p-2 rounded-lg cursor-pointer transition-colors hover:bg-red-50"
                           style={{ color: '#8899AE' }}
-                          aria-label="Remove coat"
+                          aria-label={t.removeCoat}
                         >
                           <Trash2 size={16} />
                         </button>
@@ -440,10 +446,10 @@ export default function PaintCalculator() {
 
                     {/* Computed values */}
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 pt-4" style={{ borderTop: '1px dashed rgba(26,43,94,0.10)' }}>
-                      <Stat label="Theoretical m²/L" value={fmtNum(result.theoretical)} />
-                      <Stat label={`Practical m²/L (−${WASTAGE_PCT}%)`} value={fmtNum(result.practical)} />
-                      <Stat label="Litres needed" value={fmtNum(result.litres)} accent />
-                      <Stat label="Cost" value={fmtKES(result.cost)} accent />
+                      <Stat label={t.theoretical} value={fmtNum(result.theoretical)} />
+                      <Stat label={t.practical(WASTAGE_PCT)} value={fmtNum(result.practical)} />
+                      <Stat label={t.litresNeeded} value={fmtNum(result.litres)} accent />
+                      <Stat label={t.cost} value={fmtKES(result.cost)} accent />
                     </div>
 
                     <ContainerNote
@@ -459,15 +465,15 @@ export default function PaintCalculator() {
                 className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide cursor-pointer transition-colors"
                 style={{ color: '#0070C0' }}
               >
-                <Plus size={14} /> Add another coat
+                <Plus size={14} /> {t.addCoat}
               </button>
             </div>
 
             {/* Section subtotal */}
             <div className="grid grid-cols-3 gap-4 rounded-xl p-4" style={{ background: '#1A2B5E' }}>
-              <Stat label="Total system DFT" value={`${fmtNum(totalDft, 0)} µm`} light />
-              <Stat label="Section litres" value={fmtNum(totalLitres)} light />
-              <Stat label="Section cost" value={fmtKES(totalCost)} light gold />
+              <Stat label={t.totalSystemDft} value={`${fmtNum(totalDft, 0)} µm`} light />
+              <Stat label={t.sectionLitres} value={fmtNum(totalLitres)} light />
+              <Stat label={t.sectionCost} value={fmtKES(totalCost)} light gold />
             </div>
           </div>
         </div>
@@ -478,46 +484,46 @@ export default function PaintCalculator() {
         className="inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-xs font-black tracking-widest uppercase cursor-pointer transition-all duration-200"
         style={{ border: '1px solid rgba(26,43,94,0.20)', color: '#1A2B5E' }}
       >
-        <Plus size={14} /> Add Job Section
+        <Plus size={14} /> {t.addSection}
       </button>
 
       {/* Extras / thinners */}
       <div className="rounded-2xl border bg-white p-5 sm:p-6" style={{ borderColor: 'rgba(26,43,94,0.10)' }}>
         <div className="flex items-center justify-between mb-4">
           <p className="font-sans font-black text-lg" style={{ color: '#1A2B5E' }}>
-            Thinners &amp; Extras
+            {t.extrasTitle}
           </p>
           <button onClick={addExtra} className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide cursor-pointer" style={{ color: '#0070C0' }}>
-            <Plus size={14} /> Add item
+            <Plus size={14} /> {t.addItem}
           </button>
         </div>
         {extras.length === 0 ? (
           <p className="text-sm" style={{ color: '#8899AE' }}>
-            Add thinners or other supporting items priced directly by litres (no area/coverage calculation).
+            {t.extrasEmpty}
           </p>
         ) : (
           <div className="space-y-3">
             {extras.map((extra) => (
               <div key={extra.id} className="flex flex-wrap items-end gap-4">
                 <div className="flex-1 min-w-[200px]">
-                  <Field label="Item name">
-                    <input value={extra.name} onChange={(e) => updateExtra(extra.id, { name: e.target.value })} className={inputCls} style={inputStyle} placeholder="e.g. Hempel's Thinner 08450" />
+                  <Field label={t.itemName}>
+                    <input value={extra.name} onChange={(e) => updateExtra(extra.id, { name: e.target.value })} className={inputCls} style={inputStyle} placeholder={t.itemNamePlaceholder} />
                   </Field>
                 </div>
                 <div className="w-32">
-                  <Field label="Litres">
+                  <Field label={t.litres}>
                     <input type="number" min={0} value={extra.litres} onChange={(e) => updateExtra(extra.id, { litres: e.target.value === '' ? '' : Number(e.target.value) })} className={inputCls} style={inputStyle} />
                   </Field>
                 </div>
                 <div className="w-36">
-                  <Field label="Price / litre (KES)">
+                  <Field label={t.pricePerLitre}>
                     <input type="number" min={0} value={extra.pricePerLitre} onChange={(e) => updateExtra(extra.id, { pricePerLitre: e.target.value === '' ? '' : Number(e.target.value) })} className={inputCls} style={inputStyle} />
                   </Field>
                 </div>
                 <p className="text-sm font-bold pb-2.5" style={{ color: '#1A2B5E' }}>
                   {fmtKES(toNum(extra.litres) * toNum(extra.pricePerLitre))}
                 </p>
-                <button onClick={() => removeExtra(extra.id)} className="p-2 rounded-lg cursor-pointer hover:bg-red-50 mb-0.5" style={{ color: '#8899AE' }} aria-label="Remove item">
+                <button onClick={() => removeExtra(extra.id)} className="p-2 rounded-lg cursor-pointer hover:bg-red-50 mb-0.5" style={{ color: '#8899AE' }} aria-label={t.removeItem}>
                   <Trash2 size={16} />
                 </button>
               </div>
@@ -529,12 +535,12 @@ export default function PaintCalculator() {
       {/* Grand total */}
       <div className="rounded-2xl p-6 sm:p-8" style={{ background: 'linear-gradient(135deg, #040D1A 0%, #0D1B45 60%, #040D1A 100%)' }}>
         <p className="font-mono text-[11px] uppercase tracking-[3px] mb-4" style={{ color: '#F5A623' }}>
-          Job Total
+          {t.jobTotal}
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
             <p className="text-xs font-bold uppercase tracking-wide" style={{ color: '#8899AE' }}>
-              Total Paint &amp; Thinners
+              {t.totalPaintThinners}
             </p>
             <p className="font-sans font-black" style={{ fontSize: 'clamp(28px, 4vw, 42px)', color: 'white' }}>
               {fmtNum(grandLitres)} L
@@ -542,7 +548,7 @@ export default function PaintCalculator() {
           </div>
           <div>
             <p className="text-xs font-bold uppercase tracking-wide" style={{ color: '#8899AE' }}>
-              Estimated Total Cost
+              {t.estimatedTotalCost}
             </p>
             <p className="font-sans font-black" style={{ fontSize: 'clamp(28px, 4vw, 42px)', color: '#F5A623' }}>
               {fmtKES(grandCost)}
@@ -571,6 +577,7 @@ function Stat({ label, value, accent, light, gold }: { label: string; value: str
 }
 
 function ContainerNote({ product, litres }: { product: PaintProduct | null; litres: number }) {
+  const t = paintCalculator[useLocale()].calc
   if (litres <= 0) return null
   const packs = product ? PACK_SIZES_BY_PRODUCT_CODE[product.code] : undefined
   const breakdown = containerBreakdown(litres, packs)
@@ -578,7 +585,7 @@ function ContainerNote({ product, litres }: { product: PaintProduct | null; litr
   if (breakdown) {
     return (
       <div className="flex items-center gap-2 mt-3 text-xs font-semibold" style={{ color: '#1A2B5E' }}>
-        <span style={{ color: '#8899AE' }}>Containers:</span>
+        <span style={{ color: '#8899AE' }}>{t.containers}</span>
         {breakdown.map((b) => (
           <span key={b.label}>
             {b.count}× {b.label}
@@ -591,7 +598,7 @@ function ContainerNote({ product, litres }: { product: PaintProduct | null; litr
   return (
     <p className="flex items-center gap-1.5 mt-3 text-[11px]" style={{ color: '#8899AE' }}>
       <ChevronDown size={11} className="rotate-[-90deg]" />
-      Container/pack sizes for this product aren&apos;t loaded yet — litres above is exact, container count pending pack-size data.
+      {t.containerPending}
     </p>
   )
 }

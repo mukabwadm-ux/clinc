@@ -4,8 +4,12 @@ import Image from 'next/image'
 import { ArrowRight } from 'lucide-react'
 import { useInView } from '@/hooks/useInView'
 import { cn } from '@/lib/utils'
+import { useLocale, useLocalePath } from '@/lib/i18n/LocaleProvider'
+import { home } from '@/lib/i18n/dictionaries/home'
 
 export default function About() {
+  const t = home[useLocale()].about
+  const lp = useLocalePath()
   const { ref, inView } = useInView()
 
   return (
@@ -28,26 +32,22 @@ export default function About() {
             <div className="flex items-center gap-3 mb-4">
               <div className="h-px w-8 rounded-full" style={{ background: '#F5A623' }} />
               <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[3px]" style={{ color: '#F5A623' }}>
-                WHO WE ARE
+                {t.overline}
               </p>
             </div>
 
             <h2 className="font-sans font-black text-navy leading-tight" style={{ fontSize: 'clamp(28px, 5vw, 52px)' }}>
-              Built on Expertise.<br />
-              <span className="text-blue">Driven by Results.</span>
+              {t.headingLine1}<br />
+              <span className="text-blue">{t.headingLine2}</span>
             </h2>
 
             <p className="font-sans text-sm sm:text-base leading-relaxed mt-5 sm:mt-6 max-w-lg" style={{ color: '#6B7A99' }}>
-              Clin Corp is Kenya&apos;s Authorized Distributor for Hempel Industrial and Marine
-              Coatings, proudly serving East Africa from Nairobi since 2024. In under two years,
-              we have captured <strong className="font-bold" style={{ color: '#1A2B5E' }}>37% market share</strong> across
-              the region — built on a foundation of uncompromising quality, deep technical knowledge,
-              and client-first service.
+              {t.bodyBefore}<strong className="font-bold" style={{ color: '#1A2B5E' }}>{t.bodyStrong}</strong>{t.bodyAfter}
             </p>
 
             {/* Trust badges */}
             <div className="flex flex-wrap gap-3 mt-6 sm:mt-8">
-              {['Authorized Hempel Distributor', '37% Market Share', 'East Africa Coverage'].map((badge) => (
+              {t.badges.map((badge) => (
                 <span
                   key={badge}
                   className="inline-flex items-center px-3 py-1.5 rounded-lg text-[11px] font-semibold"
@@ -59,11 +59,11 @@ export default function About() {
             </div>
 
             <a
-              href="/about"
+              href={lp('/about')}
               className="inline-flex items-center gap-2 font-semibold text-sm mt-7 sm:mt-8 cursor-pointer hover:gap-3 transition-all duration-200"
               style={{ color: '#0070C0' }}
             >
-              Learn About Us <ArrowRight size={15} />
+              {t.learnMore} <ArrowRight size={15} />
             </a>
           </div>
 
@@ -76,7 +76,7 @@ export default function About() {
             />
             <Image
               src="/ccimage.jpeg"
-              alt="Clin Corp — Authorised Hempel Distributor"
+              alt={t.imageAlt}
               width={600}
               height={450}
               className="relative w-full h-auto rounded-2xl object-cover"

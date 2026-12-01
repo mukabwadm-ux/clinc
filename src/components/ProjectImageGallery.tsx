@@ -3,6 +3,8 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { useLocale } from '@/lib/i18n/LocaleProvider'
+import { caseStoriesPage } from '@/lib/i18n/dictionaries/caseStories'
 
 interface Props {
   images: string[]
@@ -11,6 +13,7 @@ interface Props {
 
 export default function ProjectImageGallery({ images, title }: Props) {
   const [current, setCurrent] = useState(0)
+  const t = caseStoriesPage[useLocale()].gallery
 
   if (!images || images.length === 0) return null
 
@@ -22,7 +25,7 @@ export default function ProjectImageGallery({ images, title }: Props) {
       {/* Image */}
       <Image
         src={images[current]}
-        alt={`${title} — image ${current + 1}`}
+        alt={t.imageAlt(title, current + 1)}
         fill
         sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
         className="object-cover object-center transition-opacity duration-300"
@@ -35,7 +38,7 @@ export default function ProjectImageGallery({ images, title }: Props) {
             onClick={prev}
             className="absolute left-2 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center w-8 h-8 rounded-full cursor-pointer transition-all duration-200 hover:scale-110"
             style={{ background: 'rgba(4,13,26,0.65)', backdropFilter: 'blur(4px)', border: '1px solid rgba(255,255,255,0.15)' }}
-            aria-label="Previous image"
+            aria-label={t.previous}
           >
             <ChevronLeft size={16} className="text-white" />
           </button>
@@ -44,7 +47,7 @@ export default function ProjectImageGallery({ images, title }: Props) {
             onClick={next}
             className="absolute right-2 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center w-8 h-8 rounded-full cursor-pointer transition-all duration-200 hover:scale-110"
             style={{ background: 'rgba(4,13,26,0.65)', backdropFilter: 'blur(4px)', border: '1px solid rgba(255,255,255,0.15)' }}
-            aria-label="Next image"
+            aria-label={t.next}
           >
             <ChevronRight size={16} className="text-white" />
           </button>
@@ -61,7 +64,7 @@ export default function ProjectImageGallery({ images, title }: Props) {
                   height: '6px',
                   background: i === current ? '#F5A623' : 'rgba(255,255,255,0.5)',
                 }}
-                aria-label={`Go to image ${i + 1}`}
+                aria-label={t.goTo(i + 1)}
               />
             ))}
           </div>
