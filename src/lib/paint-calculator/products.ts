@@ -15,7 +15,7 @@ export interface PaintProduct {
  * Hempel Protective coatings assortment, sourced from Clin Corp's
  * 'Assortment Library_English.xlsx' (sheet: Protective). volumeSolidsPct
  * and recommendedMicrons feed the coverage formula in calculations.ts;
- * products missing either value (2 of 101) are technical-data-only and
+ * products missing either value (2 of 102) are technical-data-only and
  * excluded from litres calculations.
  */
 export const PAINT_PRODUCTS: PaintProduct[] = [
@@ -474,6 +474,18 @@ export const PAINT_PRODUCTS: PaintProduct[] = [
     "minMicrons": 80,
     "maxMicrons": 175,
     "application": "When high adhesion is needed. Marine repairs, in cold climates"
+  },
+  {
+    "name": "Hempadur Tiecoat",
+    "code": "49183",
+    "resin": "Epoxy",
+    "type": "Intermediate",
+    "base": "Solvent",
+    "volumeSolidsPct": 57,
+    "recommendedMicrons": 100,
+    "minMicrons": 50,
+    "maxMicrons": 125,
+    "application": "Tiecoat between epoxy and physically drying coats, atmospheric and immersion service. Can replace a second anticorrosive primer coat underwater and act as tiecoat for antifouling. (PDS June 2025)"
   },
   {
     "name": "Hempadur Multistrength GF",
