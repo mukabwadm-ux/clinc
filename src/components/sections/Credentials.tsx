@@ -3,39 +3,21 @@
 import { Ship, Factory, ShieldCheck, Headphones, ArrowRight } from 'lucide-react'
 import { useInView } from '@/hooks/useInView'
 import { cn } from '@/lib/utils'
+import { useLocale, useLocalePath } from '@/lib/i18n/LocaleProvider'
+import { home } from '@/lib/i18n/dictionaries/home'
 
-const solutions = [
-  {
-    Icon: Ship,
-    title: 'Marine Coatings',
-    body: 'Advanced coating systems for hull, deck, cargo, ballast tanks and marine structures.',
-    iconColor: '#1A2B5E',
-    iconBg: 'rgba(26,43,94,0.07)',
-  },
-  {
-    Icon: Factory,
-    title: 'Industrial Coatings',
-    body: 'Protective solutions for steel structures, tanks, pipelines, equipment and machinery.',
-    iconColor: '#F5A623',
-    iconBg: 'rgba(245,166,35,0.10)',
-  },
-  {
-    Icon: ShieldCheck,
-    title: 'Protective Solutions',
-    body: 'High performance coatings for long term protection in the most demanding environments.',
-    iconColor: '#1A2B5E',
-    iconBg: 'rgba(26,43,94,0.07)',
-  },
-  {
-    Icon: Headphones,
-    title: 'Technical Support',
-    body: 'Expert technical advisory, specification support, site visits and after-sales service you can rely on.',
-    iconColor: '#F5A623',
-    iconBg: 'rgba(245,166,35,0.10)',
-  },
+// Visual config per solution; text comes from the dictionary, zipped by index.
+const solutionStyles = [
+  { Icon: Ship, iconColor: '#1A2B5E', iconBg: 'rgba(26,43,94,0.07)' },
+  { Icon: Factory, iconColor: '#F5A623', iconBg: 'rgba(245,166,35,0.10)' },
+  { Icon: ShieldCheck, iconColor: '#1A2B5E', iconBg: 'rgba(26,43,94,0.07)' },
+  { Icon: Headphones, iconColor: '#F5A623', iconBg: 'rgba(245,166,35,0.10)' },
 ]
 
 export default function Credentials() {
+  const t = home[useLocale()].solutions
+  const lp = useLocalePath()
+  const solutions = solutionStyles.map((s, i) => ({ ...s, ...t.items[i] }))
   const { ref, inView } = useInView()
 
   return (
@@ -45,14 +27,14 @@ export default function Credentials() {
         {/* Header */}
         <div className="flex items-center gap-3 mb-4">
           <div className="h-px w-8 rounded-full" style={{ background: '#F5A623' }} />
-          <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[3px]" style={{ color: '#F5A623' }}>WHAT WE OFFER</p>
+          <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[3px]" style={{ color: '#F5A623' }}>{t.overline}</p>
         </div>
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 sm:gap-8 mb-10 sm:mb-14">
           <h2 className="font-sans font-black text-navy leading-tight" style={{ fontSize: 'clamp(28px, 5vw, 56px)' }}>
-            Our <span className="text-blue">Solutions.</span>
+            {t.headingBefore}<span className="text-blue">{t.headingHighlight}</span>
           </h2>
           <p className="font-sans text-sm sm:text-base leading-relaxed max-w-md sm:text-right" style={{ color: '#6B7A99' }}>
-            A complete range of high performance coatings and tailored solutions for every industry.
+            {t.intro}
           </p>
         </div>
 
@@ -103,18 +85,18 @@ export default function Credentials() {
         {/* CTAs */}
         <div className="mt-10 sm:mt-12 flex flex-wrap items-center gap-4">
           <a
-            href="/about"
+            href={lp('/about')}
             className="inline-flex items-center gap-2 text-white rounded-lg px-7 py-3.5 text-sm font-black tracking-widest uppercase transition-all duration-200 cursor-pointer"
             style={{ background: '#0070C0', boxShadow: '0 0 20px rgba(0,112,192,0.20)' }}
           >
-            ABOUT US <ArrowRight size={15} />
+            {t.aboutUs} <ArrowRight size={15} />
           </a>
           <a
-            href="/products"
+            href={lp('/products')}
             className="inline-flex items-center gap-2 text-sm font-semibold cursor-pointer hover:gap-3 transition-all duration-200"
             style={{ color: '#F5A623' }}
           >
-            View Products <ArrowRight size={15} />
+            {t.viewProducts} <ArrowRight size={15} />
           </a>
         </div>
       </div>

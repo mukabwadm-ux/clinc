@@ -1,6 +1,8 @@
 'use client'
 
 import { FileText, ShieldCheck, ClipboardList, Download } from 'lucide-react'
+import { useLocale } from '@/lib/i18n/LocaleProvider'
+import { productsPage } from '@/lib/i18n/dictionaries/products'
 
 interface Props {
   pds: string | null
@@ -10,10 +12,11 @@ interface Props {
 }
 
 export default function ProductDownloads({ pds, sds, ai, dark = false }: Props) {
+  const t = productsPage[useLocale()].downloads
   const docs = [
-    { url: pds, label: 'Product Data Sheet',      icon: <FileText size={13} /> },
-    { url: sds, label: 'Safety Data Sheet',        icon: <ShieldCheck size={13} /> },
-    { url: ai,  label: 'Application Instructions', icon: <ClipboardList size={13} /> },
+    { url: pds, label: t.pds, icon: <FileText size={13} /> },
+    { url: sds, label: t.sds, icon: <ShieldCheck size={13} /> },
+    { url: ai,  label: t.ai,  icon: <ClipboardList size={13} /> },
   ].filter(d => d.url)
 
   if (docs.length === 0) return null
@@ -29,7 +32,7 @@ export default function ProductDownloads({ pds, sds, ai, dark = false }: Props) 
       <div className="flex items-center gap-1.5 mb-2.5">
         <Download size={10} style={{ color: dark ? 'rgba(245,166,35,0.7)' : '#9CAABB' }} />
         <p className="font-mono text-[9px] uppercase tracking-[2.5px]" style={{ color: dark ? 'rgba(245,166,35,0.7)' : '#9CAABB' }}>
-          Product Downloads
+          {t.title}
         </p>
       </div>
       <div className="flex flex-col gap-1.5">

@@ -1,25 +1,18 @@
 import Image from 'next/image'
 import { ArrowRight } from 'lucide-react'
 import PaintStrokeDivider from '@/components/PaintStrokeDivider'
+import { localePath, type Locale } from '@/lib/i18n/config'
+import { home } from '@/lib/i18n/dictionaries/home'
 
-const cards = [
-  {
-    image: '/marine-coatings.webp',
-    heading: 'Marine Coatings',
-    body: 'Specialising in anti-fouling, hull protection, and topside finishes, our marine coatings expertise keeps vessels performing at their peak in East African waters. We supply and support shipyards, vessel operators, and port facilities across the region.',
-    href: '/products#marine',
-    label: 'View Marine Products',
-  },
-  {
-    image: '/industrial-coatings.webp',
-    heading: 'Industrial Coatings',
-    body: 'From protective coatings for heavy machinery to anti-corrosion solutions for critical infrastructure, we deliver Hempel\'s world-class industrial product range across Kenya and East Africa. Our expert team ensures every application meets global performance standards.',
-    href: '/products#industrial',
-    label: 'View Industrial Products',
-  },
+// Non-text card fields; headings/body/labels come from the dictionary, zipped by index.
+const cardLinks = [
+  { image: '/marine-coatings.webp', href: '/products#marine' },
+  { image: '/industrial-coatings.webp', href: '/products#industrial' },
 ]
 
-export default function Expertise() {
+export default function Expertise({ lang }: { lang: Locale }) {
+  const t = home[lang].expertise
+  const cards = cardLinks.map((c, i) => ({ ...c, ...t.cards[i], href: localePath(lang, c.href) }))
   return (
     <section id="expertise" className="relative overflow-hidden py-14 sm:py-20 lg:py-28">
       <div className="absolute inset-0 bg-gradient-to-br from-[#040D1A] via-[#07111F] to-[#0D1B45]" />
@@ -33,10 +26,10 @@ export default function Expertise() {
         {/* Section header */}
         <div className="flex items-center gap-3 mb-4">
           <div className="h-px w-8 rounded-full" style={{ background: '#F5A623' }} />
-          <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[3px]" style={{ color: '#F5A623' }}>WHAT WE DO</p>
+          <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[3px]" style={{ color: '#F5A623' }}>{t.overline}</p>
         </div>
         <h2 className="font-sans font-black text-white" style={{ fontSize: 'clamp(28px, 5.5vw, 60px)' }}>
-          Expertise Built<br /><span style={{ color: '#F5A623' }}>on Results.</span>
+          {t.headingLine1}<br /><span style={{ color: '#F5A623' }}>{t.headingLine2}</span>
         </h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 lg:gap-8 mt-10 sm:mt-12 lg:mt-16">
@@ -84,13 +77,13 @@ export default function Expertise() {
         <div className="text-center max-w-3xl mx-auto">
           <div className="flex items-center justify-center gap-3 mb-4">
             <div className="h-px w-8 rounded-full" style={{ background: 'rgba(255,255,255,0.2)' }} />
-            <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[3px]" style={{ color: '#6B7A99' }}>OUR MISSION</p>
+            <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[3px]" style={{ color: '#6B7A99' }}>{t.missionOverline}</p>
             <div className="h-px w-8 rounded-full" style={{ background: 'rgba(255,255,255,0.2)' }} />
           </div>
           <h3 className="font-sans font-black text-white leading-tight" style={{ fontSize: 'clamp(22px, 3.5vw, 36px)' }}>
-            To be East Africa&apos;s most trusted coatings partner — delivering superior{' '}
-            <span className="text-blue">Hempel products</span>, technical expertise, and{' '}
-            <span style={{ color: '#F5A623' }}>unmatched client service</span>, every time.
+            {t.missionBefore}
+            <span className="text-blue">{t.missionBlue}</span>{t.missionMiddle}
+            <span style={{ color: '#F5A623' }}>{t.missionGold}</span>{t.missionAfter}
           </h3>
         </div>
       </div>

@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Play } from 'lucide-react'
+import { useLocale } from '@/lib/i18n/LocaleProvider'
+import { home } from '@/lib/i18n/dictionaries/home'
 
 const SLIDES = [
   '/hero/hero-1.mp4',
@@ -18,6 +20,7 @@ const FALLBACK_DURATION = 10
 const WIPE_MS = 1150
 
 export default function HeroCarousel() {
+  const t = home[useLocale()].carousel
   const [index, setIndex] = useState(0)
   const [progress, setProgress] = useState(0)
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([])
@@ -119,7 +122,7 @@ export default function HeroCarousel() {
           onClick={() => goTo(next)}
           onMouseEnter={() => void thumbRef.current?.play().catch(() => {})}
           onMouseLeave={() => thumbRef.current?.pause()}
-          aria-label={`Play next clip, ${next + 1} of ${SLIDES.length}`}
+          aria-label={t.playNext(next + 1, SLIDES.length)}
           className="group relative block overflow-hidden rounded-lg cursor-pointer w-28 sm:w-36 lg:w-44 aspect-video transition-all duration-300 hover:scale-[1.06]"
           style={{
             border: '1px solid rgba(255,255,255,0.22)',
@@ -154,7 +157,7 @@ export default function HeroCarousel() {
             className="absolute left-1.5 bottom-1 font-sans uppercase tracking-[2px] text-[8px] sm:text-[9px]"
             style={{ color: 'rgba(255,255,255,0.85)' }}
           >
-            Next
+            {t.next}
           </span>
           <span
             className="absolute inset-0 rounded-lg pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"
@@ -175,7 +178,7 @@ export default function HeroCarousel() {
               key={src}
               type="button"
               onClick={() => goTo(i)}
-              aria-label={`Go to clip ${i + 1}`}
+              aria-label={t.goTo(i + 1)}
               aria-current={i === index}
               className="h-[3px] rounded-full cursor-pointer transition-all duration-300 w-5 sm:w-6 hover:brightness-150"
               style={{ background: 'rgba(255,255,255,0.22)' }}

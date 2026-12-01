@@ -1,44 +1,18 @@
 import { ShieldCheck, Users, Truck, Leaf, MapPin } from 'lucide-react'
+import type { Locale } from '@/lib/i18n/config'
+import { home } from '@/lib/i18n/dictionaries/home'
 
-const pillars = [
-  {
-    icon: ShieldCheck,
-    title: 'Premium Quality',
-    body: 'World-class coating solutions you can trust.',
-    iconColor: '#1A2B5E',
-    iconBg: 'rgba(26,43,94,0.08)',
-  },
-  {
-    icon: Users,
-    title: 'Expert Team',
-    body: 'Experienced professionals delivering the right solution.',
-    iconColor: '#F5A623',
-    iconBg: 'rgba(245,166,35,0.10)',
-  },
-  {
-    icon: Truck,
-    title: 'Reliable Delivery',
-    body: 'On time, every time, across East Africa.',
-    iconColor: '#1A2B5E',
-    iconBg: 'rgba(26,43,94,0.08)',
-  },
-  {
-    icon: Leaf,
-    title: 'Sustainable Future',
-    body: 'Committing to safety, quality & the environment.',
-    iconColor: '#F5A623',
-    iconBg: 'rgba(245,166,35,0.10)',
-  },
-  {
-    icon: MapPin,
-    title: 'Based in Nairobi',
-    body: 'Proudly serving Kenya and East Africa.',
-    iconColor: '#1A2B5E',
-    iconBg: 'rgba(26,43,94,0.08)',
-  },
+// Visual config per pillar; text comes from the dictionary, zipped by index.
+const pillarStyles = [
+  { icon: ShieldCheck, iconColor: '#1A2B5E', iconBg: 'rgba(26,43,94,0.08)' },
+  { icon: Users, iconColor: '#F5A623', iconBg: 'rgba(245,166,35,0.10)' },
+  { icon: Truck, iconColor: '#1A2B5E', iconBg: 'rgba(26,43,94,0.08)' },
+  { icon: Leaf, iconColor: '#F5A623', iconBg: 'rgba(245,166,35,0.10)' },
+  { icon: MapPin, iconColor: '#1A2B5E', iconBg: 'rgba(26,43,94,0.08)' },
 ]
 
-export default function Stats() {
+export default function Stats({ lang }: { lang: Locale }) {
+  const pillars = pillarStyles.map((s, i) => ({ ...s, ...home[lang].pillars[i] }))
   return (
     <section className="bg-white" style={{ borderTop: '3px solid #F5A623', borderBottom: '1px solid rgba(26,43,94,0.07)' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

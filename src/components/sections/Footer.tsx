@@ -1,22 +1,28 @@
 ﻿import Image from 'next/image'
 import { ArrowRight, Mail, Phone, MapPin } from 'lucide-react'
+import { localePath, type Locale } from '@/lib/i18n/config'
+import { common } from '@/lib/i18n/dictionaries/common'
 
-const productLinks = [
-  { label: 'Marine Coatings', href: '/products#marine' },
-  { label: 'Industrial Coatings', href: '/products#industrial' },
-  { label: 'View All Products', href: '/products' },
-]
+export default function Footer({ lang }: { lang: Locale }) {
+  const t = common[lang].footer
+  const nav = common[lang].nav
+  const lp = (path: string) => localePath(lang, path)
 
-const companyLinks = [
-  { label: 'About', href: '/about' },
-  { label: 'Leadership', href: '/leadership' },
-  { label: 'Case Stories', href: '/case-stories' },
-  { label: 'Guides', href: '/guides' },
-  { label: 'Blogs & Articles', href: '/blog' },
-  { label: 'Contact', href: '/contact' },
-]
+  const productLinks = [
+    { label: t.marineCoatings, href: '/products#marine' },
+    { label: t.industrialCoatings, href: '/products#industrial' },
+    { label: t.viewAllProducts, href: '/products' },
+  ]
 
-export default function Footer() {
+  const companyLinks = [
+    { label: nav.about, href: '/about' },
+    { label: nav.leadership, href: '/leadership' },
+    { label: nav.caseStories, href: '/case-stories' },
+    { label: nav.guides, href: '/guides' },
+    { label: nav.blog, href: '/blog' },
+    { label: nav.contact, href: '/contact' },
+  ]
+
   return (
     <footer className="relative" style={{ background: '#040D1A' }}>
       {/* Background image — faint overlay */}
@@ -42,18 +48,18 @@ export default function Footer() {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 sm:gap-8">
             <div>
               <h3 className="font-sans font-black text-white" style={{ fontSize: 'clamp(20px, 3.5vw, 30px)' }}>
-                Ready to protect your assets?
+                {t.ctaTitle}
               </h3>
               <p className="font-sans text-sm mt-1" style={{ color: '#6B7A99' }}>
-                Talk to our team about the right Hempel coating system for your project.
+                {t.ctaBody}
               </p>
             </div>
             <a
-              href="/contact"
+              href={lp('/contact')}
               className="shrink-0 inline-flex items-center gap-2 rounded-lg px-7 py-3.5 text-sm font-black tracking-widest uppercase cursor-pointer transition-all duration-200"
               style={{ background: '#F5A623', color: '#0D1B4B', boxShadow: '0 0 24px rgba(245,166,35,0.25)' }}
             >
-              GET IN TOUCH <ArrowRight size={15} />
+              {t.ctaButton} <ArrowRight size={15} />
             </a>
           </div>
         </div>
@@ -73,20 +79,20 @@ export default function Footer() {
               className="object-contain bg-white rounded-lg px-2 py-1 w-[120px] sm:w-[140px] h-auto"
             />
             <p className="font-sans text-sm mt-5 leading-relaxed max-w-xs" style={{ color: '#6B7A99' }}>
-              Authorized Distributor for Hempel Industrial and Marine Coatings across Kenya and East Africa. Quality coatings, trusted service.
+              {t.tagline}
             </p>
             <p className="font-mono text-[11px] font-semibold uppercase tracking-widest mt-4" style={{ color: 'rgba(245,166,35,0.7)' }}>
-              Nairobi, Kenya · Est. 2024
+              {t.location}
             </p>
           </div>
 
           {/* Products */}
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[3px] mb-5" style={{ color: '#F5A623' }}>Products</p>
+            <p className="font-mono text-[10px] uppercase tracking-[3px] mb-5" style={{ color: '#F5A623' }}>{t.productsHeading}</p>
             <ul className="space-y-3">
               {productLinks.map((l) => (
                 <li key={l.label}>
-                  <a href={l.href} className="font-sans text-sm transition-colors duration-200 cursor-pointer hover:text-gold" style={{ color: 'rgba(255,255,255,0.55)' }}>
+                  <a href={lp(l.href)} className="font-sans text-sm transition-colors duration-200 cursor-pointer hover:text-gold" style={{ color: 'rgba(255,255,255,0.55)' }}>
                     {l.label}
                   </a>
                 </li>
@@ -96,11 +102,11 @@ export default function Footer() {
 
           {/* Company */}
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[3px] mb-5" style={{ color: '#F5A623' }}>Company</p>
+            <p className="font-mono text-[10px] uppercase tracking-[3px] mb-5" style={{ color: '#F5A623' }}>{t.companyHeading}</p>
             <ul className="space-y-3">
               {companyLinks.map((l) => (
                 <li key={l.label}>
-                  <a href={l.href} className="font-sans text-sm transition-colors duration-200 cursor-pointer hover:text-gold" style={{ color: 'rgba(255,255,255,0.55)' }}>
+                  <a href={lp(l.href)} className="font-sans text-sm transition-colors duration-200 cursor-pointer hover:text-gold" style={{ color: 'rgba(255,255,255,0.55)' }}>
                     {l.label}
                   </a>
                 </li>
@@ -110,7 +116,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[3px] mb-5" style={{ color: '#F5A623' }}>Contact</p>
+            <p className="font-mono text-[10px] uppercase tracking-[3px] mb-5" style={{ color: '#F5A623' }}>{t.contactHeading}</p>
             <ul className="space-y-4">
               <li className="flex gap-3 items-start">
                 <MapPin size={14} className="mt-0.5 shrink-0" style={{ color: '#F5A623' }} />
@@ -139,10 +145,10 @@ export default function Footer() {
       <div className="border-t" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row justify-between gap-2 sm:gap-4">
           <p className="font-sans text-[12px] sm:text-[13px]" style={{ color: 'rgba(255,255,255,0.85)' }}>
-            © {new Date().getFullYear()} Clin Corp Limited. All rights reserved.
+            © {new Date().getFullYear()} Clin Corp Limited. {t.rights}
           </p>
           <p className="font-mono text-[11px]" style={{ color: 'rgba(255,255,255,0.85)' }}>
-            Authorized Hempel Distributor · East Africa
+            {t.bottomLine}
           </p>
         </div>
       </div>
