@@ -28,6 +28,16 @@ function buildNavLinks(t: (typeof common)['en']['nav']): NavLink[] {
         { label: t.leadership, href: '/leadership' },
       ],
     },
+    {
+      label: t.projects,
+      href: '/projects',
+      children: [
+        { label: t.projectsTanks, href: '/projects#tanks' },
+        { label: t.projectsDesign, href: '/projects#design' },
+        { label: t.projectsSpecification, href: '/projects#specification' },
+        { label: t.projectsSupplyApply, href: '/projects#supply-and-apply' },
+      ],
+    },
     { label: t.caseStories, href: '/case-stories' },
     {
       label: t.guides,

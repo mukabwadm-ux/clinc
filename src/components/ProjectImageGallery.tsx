@@ -9,9 +9,17 @@ import { caseStoriesPage } from '@/lib/i18n/dictionaries/caseStories'
 interface Props {
   images: string[]
   title: string
+  /** Tailwind height class for the frame; defaults to the case-story card size. */
+  heightClass?: string
+  sizes?: string
 }
 
-export default function ProjectImageGallery({ images, title }: Props) {
+export default function ProjectImageGallery({
+  images,
+  title,
+  heightClass = 'h-[220px]',
+  sizes = '(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw',
+}: Props) {
   const [current, setCurrent] = useState(0)
   const t = caseStoriesPage[useLocale()].gallery
 
@@ -21,13 +29,13 @@ export default function ProjectImageGallery({ images, title }: Props) {
   const next = () => setCurrent((i) => (i + 1) % images.length)
 
   return (
-    <div className="relative w-full h-[220px] overflow-hidden">
+    <div className={`relative w-full ${heightClass} overflow-hidden`}>
       {/* Image */}
       <Image
         src={images[current]}
         alt={t.imageAlt(title, current + 1)}
         fill
-        sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+        sizes={sizes}
         className="object-cover object-center transition-opacity duration-300"
       />
 
