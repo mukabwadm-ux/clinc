@@ -242,14 +242,14 @@ const en = {
 
 const sw: typeof en = {
   meta: {
-    title: 'Miradi Yetu',
+    title: 'Kazi Tulizofanya',
     description:
       'Miradi halisi ya rangi za baharini na za viwandani iliyotekelezwa na Clin Corp kote Afrika Mashariki — ukarabati wa sehemu ya chini ya meli, ulinzi wa miundombinu na rangi za ndani ya matangi kwa kutumia mifumo ya Hempel.',
   },
   header: {
     eyebrow: 'MIRADI HALISI · MATOKEO HALISI',
-    titleLead: 'Miradi ',
-    titleAccent: 'Yetu.',
+    titleLead: 'Kazi ',
+    titleAccent: 'Tulizofanya.',
     intro:
       'Kuanzia Mombasa Shipyard hadi vituo vya mafuta vya Uganda — jinsi Clin Corp imelinda rasilimali muhimu zaidi za baharini na za viwandani Afrika Mashariki kwa kutumia mifumo ya rangi ya Hempel.',
     stats: {

@@ -12,6 +12,7 @@ export async function getInternalLinks(excludePostId?: string) {
     { label: 'Products', href: '/products' },
     { label: 'Paint Calculator', href: '/paint-calculator' },
     { label: 'Contact / Get a quote', href: '/contact' },
+    { label: 'Projects', href: '/projects' },
     { label: 'Case Stories', href: '/case-stories' },
     { label: 'About Clin Corp', href: '/about' },
     ...GUIDES.map(g => ({ label: `Guide: ${g.title}`, href: `/guides/${g.slug}` })),

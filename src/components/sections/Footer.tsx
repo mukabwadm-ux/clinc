@@ -17,6 +17,7 @@ export default function Footer({ lang }: { lang: Locale }) {
   const companyLinks = [
     { label: nav.about, href: '/about' },
     { label: nav.leadership, href: '/leadership' },
+    { label: nav.projects, href: '/projects' },
     { label: nav.caseStories, href: '/case-stories' },
     { label: nav.guides, href: '/guides' },
     { label: nav.blog, href: '/blog' },
